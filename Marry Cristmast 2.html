@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas, Sayang!</title>
+    <style>
+        /* CSS: Mengatur Tampilan */
+        body {
+            background-color: #0a2e38;
+            color: white;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid #e74c3c;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.5);
+            max-width: 80%;
+        }
+
+        h1 { color: #e74c3c; text-shadow: 2px 2px 5px black; }
+        
+        .box { font-size: 80px; cursor: pointer; transition: transform 0.3s; }
+        .box:hover { transform: scale(1.2); }
+
+        /* Efek Salju */
+        .snowflake {
+            position: fixed; top: -10px; z-index: 1;
+            color: white; font-size: 1em;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+
+        /* Area Pesan Balasan */
+        #input-section { display: none; margin-top: 20px; }
+        textarea {
+            width: 100%; border-radius: 10px; padding: 10px;
+            margin-bottom: 10px; border: none; font-family: inherit;
+        }
+        .btn-wa {
+            background: #25D366; color: white; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer;
+            font-weight: bold; width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box" id="kado" onclick="bukaPesan()">🎁</div>
+        <h1 id="pesan-utama">here for youuu</h1>
+        <p id="sub-pesan">diclick yh kadonnya</p>
+
+        <div id="input-section">
+            <textarea id="pesanPacar" placeholder="plesaevegvewhf3wjf" rows="3"></textarea>
+            <button class="btn-wa" onclick="kirimWA()">DOA DULU NYAA, BISMILLAH</button>
+        </div>
+    </div>
+
+    <script>
+        // JS: Logika Interaksi
+        function bukaPesan() {
+            // Mengubah isi teks
+            document.getElementById("pesan-utama").innerHTML = "Merry Christmas!";
+            document.getElementById("sub-pesan").innerHTML = "semoga bisa...";
+            document.getElementById("kado").innerHTML = "🎄";
+            
+            // Menampilkan kotak input balasan
+            document.getElementById("input-section").style.display = "block";
+            
+            // Membuat efek salju
+            for(let i=0; i<50; i++) {
+                tambahSalju();
+            }
+        }
+
+        function tambahSalju() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerHTML = '❄';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 3 + 2 + 's';
+            snow.style.opacity = Math.random();
+            document.body.appendChild(snow);
+            setTimeout(() => { snow.remove(); }, 5000);
+        }
+
+        function kirimWA() {
+            const isiPesan = document.getElementById("pesanPacar").value;
+            
+            const nomorWA = "6287875242897"; 
+            
+            if (isiPesan.trim() === "") {
+                alert("Nyaa...");
+                return;
+            }
+
+            const teksLengkap = `${isiPesan}`;
+            const urlWA = `https://api.whatsapp.com/send?phone=${nomorWA}&text=${encodeURIComponent(teksLengkap)}`;
+            
+            window.open(urlWA, '_blank');
+        }
+    </script>
+</body>
+</html>
